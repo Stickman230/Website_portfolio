@@ -1664,6 +1664,14 @@ a {
    RESPONSIVE DESIGN
    ============================================================ */
 @media (max-width: 1024px) {
+    .nav-links {
+        gap: 0.5rem;
+    }
+
+    .nav-link {
+        letter-spacing: 0.5px;
+    }
+
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
     }

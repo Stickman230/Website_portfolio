@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerability Disclosures | Maxime Reynaud</title>
+    <meta name="description" content="Vulnerability disclosures by Maxime Reynaud - security issues reported privately to vendors and published after coordinated disclosure.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0a0f'/><text x='50' y='66' font-family='monospace' font-size='48' font-weight='bold' fill='%2300ff41' text-anchor='middle'>MR</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="writeups.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav visible" id="nav">
+        <div class="nav-logo">
+            <a href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:0.25rem;">
+                <span class="nav-logo-bracket">[</span>
+                <span class="nav-logo-text">MR</span>
+                <span class="nav-logo-bracket">]</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html#about"       class="nav-link">About</a>
+            <a href="index.html#experience"  class="nav-link">Experience</a>
+            <a href="index.html#projects"    class="nav-link">Projects</a>
+            <a href="index.html#competitions"class="nav-link">CTF</a>
+            <a href="writeups.html"          class="nav-link">Writeups</a>
+            <a href="disclosures.html"       class="nav-link" style="color:var(--green);">Disclosures</a>
+            <a href="index.html#contact"     class="nav-link">Contact</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#about"        class="mobile-nav-link">About</a>
+        <a href="index.html#experience"   class="mobile-nav-link">Experience</a>
+        <a href="index.html#projects"     class="mobile-nav-link">Projects</a>
+        <a href="index.html#competitions" class="mobile-nav-link">CTF</a>
+        <a href="writeups.html"           class="mobile-nav-link">Writeups</a>
+        <a href="disclosures.html"        class="mobile-nav-link">Disclosures</a>
+        <a href="index.html#contact"      class="mobile-nav-link">Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="writeups-hero">
+        <div class="writeups-hero-content">
+            <a href="index.html" style="display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); text-decoration:none; transition:color 0.2s; margin-bottom:0.6rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back to portfolio
+            </a>
+            <div class="writeups-hero-tag">$ cat disclosures/index.md</div>
+            <h1 class="writeups-hero-title disclosures-title">VULNERABILITY <span>DISCLOSURES</span></h1>
+            <p class="writeups-hero-sub">Security issues I reported privately, published after coordinated disclosure.</p>
+        </div>
+    </section>
+
+    <main class="disclosures">
+
+        <!-- Locked entry: this repo is public, so add no vendor name, details or files before release -->
+        <article class="writeup-card disclosure-card locked">
+            <div class="writeup-card-top">
+                <span class="writeup-ctf-name">2026-001</span>
+                <span class="cat-badge disclosure-status">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Locked
+                </span>
+            </div>
+            <h2 class="writeup-card-title">Undisclosed vendor</h2>
+            <div class="writeup-card-desc">Web application. Details are withheld until release.</div>
+            <ol class="disclosure-timeline">
+                <li class="done"><span>Reported</span><time datetime="2026-12-24">24 Dec 2026</time></li>
+                <li><span>Vendor reply</span>Pending</li>
+                <li><span>Fixed</span>Pending</li>
+                <li><span>Published</span>Pending</li>
+            </ol>
+            <div class="writeup-card-footer">
+                <span class="disclosure-release">To be released: <time datetime="2027-02-07">7 February 2027</time></span>
+            </div>
+        </article>
+
+        <section class="disclosure-policy">
+            <h2>Disclosure policy</h2>
+            <ul>
+                <li>I test only with my own accounts and traffic, use non-destructive methods, stay within the law, and never access other users' data.</li>
+                <li>I report privately to the vendor first, and publish nothing before the release date I gave them.</li>
+                <li>The default release date is 45 days after the report. I'm open to extending it if a fix needs longer.</li>
+                <li>I don't ask for payment, and I'm happy to retest a fix. If you publish a changelog or advisory, I'd appreciate being credited as the reporter.</li>
+            </ul>
+            <p>Vendor with a question about a report? Contact me at <a href="mailto:maxime.reynaud@owasp.org">maxime.reynaud@owasp.org</a>.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <span class="footer-text">Maxime Reynaud &copy; 2026</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-text">HACK.LEARN.COMPETE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('mobileNav').classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(l => {
+            l.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+        });
+    </script>
+</body>
+</html>
