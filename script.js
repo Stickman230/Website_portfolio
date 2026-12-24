@@ -294,6 +294,11 @@
     function initScrollAnimations() {
         gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
+        // Counters animate up from 0 (the HTML holds the real values)
+        document.querySelectorAll(".hero-stat-value").forEach((el) => {
+            el.textContent = "0";
+        });
+
         // --- Hero Entrance ---
         const heroTl = gsap.timeline({ delay: 0.5 });
         heroTl
@@ -589,7 +594,9 @@
                     if (!targetId.startsWith("#")) return;
                     e.preventDefault();
                     const target = document.querySelector(targetId);
-                    if (target) {
+                    if (target && !animationsReady) {
+                        window.scrollTo({ top: target.offsetTop - 64, behavior: "smooth" });
+                    } else if (target) {
                         gsap.to(window, {
                             scrollTo: { y: target, offsetY: 64 },
                             duration: 1,
@@ -646,9 +653,32 @@
     /* ==========================================================
        INIT
        ========================================================== */
+    // Backgrounds are decorative: a failure (e.g. no WebGL) must not stop the page
+    function initBackground(name, initFn) {
+        try {
+            initFn();
+        } catch (err) {
+            console.warn(name + " background disabled:", err);
+        }
+    }
+
+    // Without GSAP, show everything in its final state
+    function showStaticContent() {
+        document.documentElement.classList.remove("anim");
+        if (nav) nav.classList.add("visible");
+        document.querySelectorAll(".hero-stat-value").forEach((el) => {
+            el.textContent = el.dataset.count;
+        });
+        document.querySelectorAll(".skill-fill, .lang-fill").forEach((bar) => {
+            if (bar.dataset.width) bar.style.width = bar.dataset.width;
+        });
+    }
+
+    let animationsReady = false;
+
     function init() {
-        initParticleNetwork();
-        initMatrixRain();
+        initBackground("Particle", initParticleNetwork);
+        initBackground("Matrix", initMatrixRain);
         initTypingEffect();
         initScrollProgress();
         initSmoothScroll();
@@ -659,12 +689,15 @@
         startParticleLoop();
         startMatrixLoop();
 
-        // Wait for all GSAP plugins to be ready
-        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined" && typeof ScrollToPlugin !== "undefined") {
+        // GSAP is undefined if the CDN is blocked or fails
+        try {
             initScrollAnimations();
-        } else {
-            window.addEventListener("load", initScrollAnimations);
+            animationsReady = true;
+        } catch (err) {
+            console.warn("Scroll animations disabled:", err);
+            showStaticContent();
         }
+        clearTimeout(window.animFallback);
     }
 
     // Start when DOM is ready

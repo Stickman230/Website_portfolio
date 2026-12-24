@@ -369,8 +369,6 @@ a {
 
 .hero-name-line {
     display: block;
-    opacity: 0;
-    transform: translateY(40px);
 }
 
 .hero-name-line.accent {
@@ -386,7 +384,6 @@ a {
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 3rem;
-    opacity: 0;
 }
 
 .hero-title-item {
@@ -413,7 +410,6 @@ a {
     gap: 3rem;
     flex-wrap: wrap;
     margin-bottom: 3rem;
-    opacity: 0;
 }
 
 .hero-stat {
@@ -447,7 +443,6 @@ a {
 
 /* Scroll Indicator */
 .hero-scroll-indicator {
-    opacity: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1635,12 +1630,19 @@ a {
 /* ============================================================
    REVEAL ANIMATIONS (initial states - GSAP handles animations)
    ============================================================ */
-.reveal-text {
+.anim .hero-titles,
+.anim .hero-stats,
+.anim .hero-scroll-indicator {
+    opacity: 0;
+}
+
+.anim .reveal-text {
     opacity: 0;
     transform: translateY(30px);
 }
 
-.reveal-item {
+.anim .hero-name-line,
+.anim .reveal-item {
     opacity: 0;
     transform: translateY(40px);
 }

@@ -10,7 +10,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <!-- Hide content for entrance animations only while they can still run; show it if they don't start -->
+    <script>
+        document.documentElement.classList.add("anim");
+        window.animFallback = setTimeout(() => document.documentElement.classList.remove("anim"), 4000);
+    </script>
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
     <!-- Scroll Progress Bar -->
@@ -89,19 +94,19 @@
             </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <span class="hero-stat-value" data-count="6">0</span><span class="hero-stat-suffix">%</span>
+                    <span class="hero-stat-value" data-count="6">6</span><span class="hero-stat-suffix">%</span>
                     <span class="hero-stat-label">Top TryHackMe</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-value" data-count="11">0</span><span class="hero-stat-suffix">+</span>
+                    <span class="hero-stat-value" data-count="11">11</span><span class="hero-stat-suffix">+</span>
                     <span class="hero-stat-label">CTF Competitions</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-value" data-count="4">0</span>
+                    <span class="hero-stat-value" data-count="4">4</span>
                     <span class="hero-stat-label">Languages Spoken</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-value" data-count="5">0</span>
+                    <span class="hero-stat-value" data-count="5">5</span>
                     <span class="hero-stat-label">Countries Lived</span>
                 </div>
             </div>
@@ -1014,6 +1019,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" integrity="sha384-RVPQwTb0fPz9kI8s5GwAq1Qioto9fnEQt1aKGSQSm8xV6+DIdBSgcCShoHqfKnhv" crossorigin="anonymous"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
