@@ -11,6 +11,8 @@
     const CONNECTION_DIST_SQ = 150 * 150; // squared distance, avoids sqrt
     const MAX_LINE_VERTICES = PARTICLE_COUNT * (PARTICLE_COUNT - 1) * 3;
 
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     /* ---------- DOM References ---------- */
     const particleCanvas = document.getElementById("particleCanvas");
     const matrixCanvas = document.getElementById("matrixCanvas");
@@ -254,6 +256,11 @@
             "python3 exploit.py",
             "hashcat -m 0 hash.txt",
         ];
+
+        if (REDUCED_MOTION) {
+            commandEl.textContent = commands[0];
+            return;
+        }
 
         let cmdIndex = 0;
         let charIndex = 0;
@@ -595,7 +602,7 @@
                     e.preventDefault();
                     const target = document.querySelector(targetId);
                     if (target && !animationsReady) {
-                        window.scrollTo({ top: target.offsetTop - 64, behavior: "smooth" });
+                        window.scrollTo({ top: target.offsetTop - 64, behavior: REDUCED_MOTION ? "auto" : "smooth" });
                     } else if (target) {
                         gsap.to(window, {
                             scrollTo: { y: target, offsetY: 64 },
@@ -604,8 +611,7 @@
                         });
                     }
                     // Close mobile nav if open
-                    if (mobileNav) mobileNav.classList.remove("open");
-                    if (navToggle) navToggle.classList.remove("active");
+                    setMobileNav(false);
                 });
             });
     }
@@ -613,21 +619,21 @@
     /* ==========================================================
        8. MOBILE NAV TOGGLE
        ========================================================== */
+    function setMobileNav(isOpen) {
+        if (!navToggle || !mobileNav) return;
+        mobileNav.classList.toggle("open", isOpen);
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", isOpen);
+        const spans = navToggle.querySelectorAll("span");
+        spans[0].style.transform = isOpen ? "rotate(45deg) translate(5px, 5px)" : "none";
+        spans[1].style.opacity = isOpen ? "0" : "1";
+        spans[2].style.transform = isOpen ? "rotate(-45deg) translate(5px, -5px)" : "none";
+    }
+
     function initMobileNav() {
         if (!navToggle || !mobileNav) return;
         navToggle.addEventListener("click", () => {
-            const isOpen = mobileNav.classList.toggle("open");
-            navToggle.classList.toggle("active");
-            const spans = navToggle.querySelectorAll("span");
-            if (isOpen) {
-                spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
-                spans[1].style.opacity = "0";
-                spans[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
-            } else {
-                spans[0].style.transform = "none";
-                spans[1].style.opacity = "1";
-                spans[2].style.transform = "none";
-            }
+            setMobileNav(!mobileNav.classList.contains("open"));
         });
     }
 
@@ -662,7 +668,7 @@
         }
     }
 
-    // Without GSAP, show everything in its final state
+    // Without GSAP or with reduced motion, show everything in its final state
     function showStaticContent() {
         document.documentElement.classList.remove("anim");
         if (nav) nav.classList.add("visible");
@@ -677,8 +683,10 @@
     let animationsReady = false;
 
     function init() {
-        initBackground("Particle", initParticleNetwork);
-        initBackground("Matrix", initMatrixRain);
+        if (!REDUCED_MOTION) {
+            initBackground("Particle", initParticleNetwork);
+            initBackground("Matrix", initMatrixRain);
+        }
         initTypingEffect();
         initScrollProgress();
         initSmoothScroll();
@@ -691,8 +699,12 @@
 
         // GSAP is undefined if the CDN is blocked or fails
         try {
-            initScrollAnimations();
-            animationsReady = true;
+            if (REDUCED_MOTION) {
+                showStaticContent();
+            } else {
+                initScrollAnimations();
+                animationsReady = true;
+            }
         } catch (err) {
             console.warn("Scroll animations disabled:", err);
             showStaticContent();

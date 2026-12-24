@@ -12,7 +12,7 @@
     --bg-card-hover: #1a1a2e;
     --text-primary: #e0e0e8;
     --text-secondary: #8888a0;
-    --text-muted: #555570;
+    --text-muted: #7e7e98;
     --green: #00ff41;
     --green-dim: #00cc33;
     --green-glow: rgba(0, 255, 65, 0.15);
@@ -1806,5 +1806,18 @@ a {
     .edu-icon {
         width: 30px;
         height: 30px;
+    }
+}
+
+/* ---------- Reduced motion (OS accessibility setting) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

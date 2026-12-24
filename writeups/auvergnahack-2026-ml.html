@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gravitational Classifier | AuvergnHack 2026</title>
     <meta name="description" content="CTF writeup: extracting a hidden passphrase from a pickled sklearn ML model — AuvergnHack 2026 Machine Learning challenge.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Maxime Reynaud">
+    <meta property="og:title" content="Gravitational Classifier | AuvergnHack 2026">
+    <meta property="og:description" content="CTF writeup: extracting a hidden passphrase from a pickled sklearn ML model — AuvergnHack 2026 Machine Learning challenge.">
+    <meta property="og:url" content="https://maxime-reynaud.com/writeups/auvergnahack-2026-ml">
     <meta name="theme-color" content="#0a0a0f">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0a0f'/><text x='50' y='66' font-family='monospace' font-size='48' font-weight='bold' fill='%2300ff41' text-anchor='middle'>MR</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=4">
+    <link rel="stylesheet" href="../styles.css?v=5">
     <link rel="stylesheet" href="../writeups.css">
 </head>
 <body class="writeup-page">
@@ -33,7 +38,7 @@
             <a href="../disclosures.html"        class="nav-link">Disclosures</a>
             <a href="../index.html#contact"      class="nav-link">Contact</a>
         </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
     </nav>
@@ -566,11 +571,16 @@ Decoded: chimpanzee</span></pre>
     </footer>
 
     <script>
-        document.getElementById('navToggle').addEventListener('click', () => {
-            document.getElementById('mobileNav').classList.toggle('open');
+        const navToggle = document.getElementById('navToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        navToggle.addEventListener('click', () => {
+            navToggle.setAttribute('aria-expanded', mobileNav.classList.toggle('open'));
         });
         document.querySelectorAll('.mobile-nav-link').forEach(l => {
-            l.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+            l.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
         });
 
         const sections = document.querySelectorAll('.writeup-section[id]');
