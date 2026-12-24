@@ -1533,7 +1533,7 @@ a {
 
 .contact-links {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
     margin-bottom: 3rem;
 }
@@ -1554,6 +1554,19 @@ a {
     border-color: var(--green);
     transform: translateY(-4px);
     box-shadow: 0 8px 30px rgba(0, 255, 65, 0.08);
+}
+
+.contact-card.unavailable,
+.contact-card.unavailable:hover {
+    border-color: var(--border);
+    border-style: dashed;
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.contact-card.unavailable .contact-icon {
+    color: var(--text-secondary);
 }
 
 .contact-icon {
